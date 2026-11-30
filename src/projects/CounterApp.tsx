@@ -7,10 +7,12 @@ export default function CounterApp() {
     setCount((prev) => prev + 1);
   };
   const handleDecrement = () => {
-    if (count < 1) {
-      return alert("Count must be greater than 0");
-    }
-    setCount((prev) => prev - 1);
+    setCount((prev) => {
+      if (prev <= 0) {
+        return 0;
+      }
+      return prev - 1;
+    });
   };
   const handleReset = () => {
     setCount(0);
