@@ -23,7 +23,7 @@ export default function CounterApp() {
         Counter
       </h1>
       <h2 className="text-center text-3xl font-bold py-10">{count}</h2>
-      <div className="flex justify-center gap-3">
+      <div className="flex justify-center gap-3 pb-2">
         <button
           onClick={handleDecrement}
           className="border-2 px-2 py-1 uppercase rounded-lg cursor-pointer"
@@ -42,6 +42,9 @@ export default function CounterApp() {
         >
           Increase
         </button>
+      </div>
+      <div>
+        <hr />
       </div>
     </div>
   );
