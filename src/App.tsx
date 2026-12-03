@@ -1,4 +1,5 @@
 import CounterApp from "./projects/CounterApp";
+import DebouncedSearch from "./projects/DebouncedSearch";
 import DigitalTimer from "./projects/DigitalTimer";
 
 function App() {
@@ -6,6 +7,7 @@ function App() {
     <div>
       <CounterApp />
       <DigitalTimer />
+      <DebouncedSearch />
     </div>
   );
 }
