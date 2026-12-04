@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const products: string[] = [
   "iPhone 16",
@@ -21,49 +21,36 @@ export default function DebouncedSearch() {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
     }, 500);
-
-    return () => {
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, [search]);
 
-  const filteredProducts = products.filter((product) =>
-    product.toLowerCase().includes(debouncedSearch.toLowerCase()),
-  );
-
+  const filteredSearch = products.filter((product) => {
+    return product.toLowerCase().includes(debouncedSearch.toLowerCase());
+  });
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setSearch(e.target.value);
   };
-
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-12">
-      <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="mb-6 text-center text-3xl font-bold text-blue-600">
-          Product Search
-        </h1>
-
-        <input
-          type="text"
-          value={search}
-          onChange={handleSearch}
-          placeholder="Search products..."
-          className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
-        />
-
-        <p className="my-4 text-sm text-slate-500">Search results:</p>
-
-        {debouncedSearch && filteredProducts.length > 0 ? (
-          <ul>
-            {filteredProducts.map((product) => (
-              <li>{product}</li>
-            ))}
-          </ul>
-        ) : debouncedSearch ? (
-          <p>No found</p>
-        ) : (
-          <p>search typing to searh product</p>
-        )}
-      </div>
+    <div>
+      <h1>Search Products</h1>
+      <input
+        type="text"
+        value={search}
+        onChange={handleSearch}
+        placeholder="search products..."
+      />
+      <p>products result: </p>
+      {debouncedSearch && filteredSearch.length > 0 ? (
+        <ul>
+          {filteredSearch.map((product) => (
+            <li key={product}>{product}</li>
+          ))}
+        </ul>
+      ) : debouncedSearch ? (
+        <p>No found product</p>
+      ) : (
+        <p>Search products</p>
+      )}
     </div>
   );
 }
