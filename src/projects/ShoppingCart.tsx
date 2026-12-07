@@ -1,5 +1,6 @@
 import { useReducer } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { it } from "node:test";
 type Product = {
   id: number;
   name: string;
@@ -101,6 +102,26 @@ export default function ShoppingCart() {
               </motion.button>
             </motion.div>
           ))}
+        </div>
+        <div className="mt-12 rounded-2xl bg-white p-6 shadow-md">
+          <h2 className="mb-6 text-2xl font-bold">Shopping Cart</h2>
+          <AnimatePresence mode="popLayout">
+            {cart.map((item) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 0, x: 30 }}
+                exit={{ opacity: 0, x: 30 }}
+                transition={{ duration: 0.25 }}
+                className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-slate-50 p-4"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{item.emoji}</span>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </div>
