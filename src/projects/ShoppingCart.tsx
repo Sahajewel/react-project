@@ -1,6 +1,6 @@
 import { useReducer } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { it } from "node:test";
+
 type Product = {
   id: number;
   name: string;
@@ -118,6 +118,36 @@ export default function ShoppingCart() {
               >
                 <div className="flex items-center gap-3">
                   <span className="text-3xl">{item.emoji}</span>
+                  <div>
+                    <h3 className="font-bold">{item.name}</h3>
+                    <p>￥{item.price.toLocaleString("ja-jp")}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() =>
+                      dispatch({ type: "DECREASE", payload: item.id })
+                    }
+                    className="rounded bg-slate-200 px-3 py-1"
+                  >
+                    -
+                  </button>
+                  <motion.span
+                    key={item.quantity}
+                    initial={{ scale: 1.4 }}
+                    animate={{ scale: 1 }}
+                    className="font-bold"
+                  >
+                    {item.quantity}
+                  </motion.span>
+                  <button
+                    onClick={() =>
+                      dispatch({ type: "INCREASE", payload: item.id })
+                    }
+                    className="rounded bg-slate-200 px-3 py-1"
+                  >
+                    +
+                  </button>
                 </div>
               </motion.div>
             ))}
