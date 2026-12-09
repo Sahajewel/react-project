@@ -120,7 +120,7 @@ export default function ShoppingCart() {
               </p>
 
               <motion.button
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 1.1 }}
                 onClick={() =>
                   dispatch({
                     type: "ADD_TO_CART",
