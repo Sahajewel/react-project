@@ -6,7 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useReducer } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+
 type Products = {
   id: string;
   name: string;
@@ -74,7 +75,10 @@ export default function ShoppingCart1() {
   const [cart, dispatch] = useReducer(reducers, []);
 
   const totalQuanties = cart.reduce((total, item) => total + item.quantity, 0);
-  const totalPrice = cart.reduce((total, item) => total + item.price, 0);
+  const totalPrice = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
   return (
     <div className="bg-slate-200 p-10">
       <div className="max-w-6xl  mx-auto">
@@ -128,6 +132,105 @@ export default function ShoppingCart1() {
             })}
           </div>
         </div>
+        {/* cart */}
+        <AnimatePresence mode="popLayout">
+          <div className="bg-slate-50 rounded-lg mt-10 p-6 shadow-md">
+            <h1 className="text-2xl font-bold">Shopping Cart</h1>
+            <div>
+              {cart.map((single) => {
+                const Icon = single.icon;
+                return (
+                  <motion.div
+                    key={single.id}
+                    layout
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.25 }}
+                    exit={{ opacity: 0, x: 30 }}
+                    className="flex justify-between bg-slate-100 p-3 mt-3 rounded-2xl"
+                  >
+                    {/* products details */}
+                    <div className="flex justify-center items-center gap-3 pt-3">
+                      <div>
+                        <Icon />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold">{single.name}</h3>
+                        <p className="text-slate-400 text-sm">
+                          ￥{single.price.toLocaleString("ja-jp")}
+                        </p>
+                      </div>
+                    </div>
+                    {/* button */}
+                    <div>
+                      <div className="gap-3 flex items-center">
+                        <button
+                          onClick={() =>
+                            dispatch({ type: "DECREASE", payload: single.id })
+                          }
+                          className="bg-slate-200 rounded-lg px-3 py-2 cursor-pointer"
+                        >
+                          -
+                        </button>
+                        <motion.span
+                          key={single.quantity}
+                          initial={{ scale: 1.4 }}
+                          animate={{ scale: 1 }}
+                        >
+                          {single.quantity}
+                        </motion.span>
+                        <button
+                          onClick={() =>
+                            dispatch({ type: "INCREASE", payload: single.id })
+                          }
+                          className="bg-slate-200 rounded-lg px-3 py-2 cursor-pointer"
+                        >
+                          +
+                        </button>
+                        <button
+                          onClick={() =>
+                            dispatch({ type: "REMOVE", payload: single.id })
+                          }
+                          className="bg-slate-200 rounded-lg px-3 py-2 cursor-pointer text-red-500"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                      <div>
+                        <p className="text-right font-bold">
+                          ￥
+                          {(single.price * single.quantity).toLocaleString(
+                            "ja-jp",
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+            {cart.length === 0 && (
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-8 text-center text-slate-400"
+              >
+                Your Cart is empty
+              </motion.p>
+            )}
+            <div className="py-2">
+              <hr />
+            </div>
+            <div>
+              <p className="py-2 font-bold text-right">
+                Total Items: {totalQuanties}
+              </p>
+            </div>
+            <div className="text-right text-blue-500 font-bold text-lg">
+              Total Price: ￥{totalPrice.toLocaleString("ja-jp")}
+            </div>
+          </div>
+        </AnimatePresence>
       </div>
     </div>
   );
