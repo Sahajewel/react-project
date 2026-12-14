@@ -21,3 +21,8 @@ export type ExpenseAction =
   | { type: "ADD_TRANSACTION"; payload: Transaction }
   | { type: "DELETE_TRANSACTION"; payload: string }
   | { type: "EDIT_TRANSACTION"; payload: Transaction };
+
+export type ExpenseContextType = {
+  transactions: Transaction[];
+  addTransaction: (transaction: Transaction) => void;
+};
