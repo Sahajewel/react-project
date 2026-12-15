@@ -179,6 +179,7 @@ export default function ExpenseTracker() {
               No Transaction Yet
             </p>
           )}
+          <p>This is jewel</p>
         </section>
       </div>
     </main>
