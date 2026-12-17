@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 import type { GeoLocation, WeatherResponse } from "../types/weather";
@@ -22,7 +22,7 @@ function getWeatherInfo(code: number) {
 async function getCity(city: string): Promise<GeoLocation> {
   const params = new URLSearchParams({
     name: city,
-    count: "1",
+    count: "5",
     language: "en",
     format: "json",
   });
@@ -108,7 +108,7 @@ export default function WeatherDashboard() {
   }, []);
 
   // Search Form
-  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
+  const handleSearch = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!cityInput.trim()) return;

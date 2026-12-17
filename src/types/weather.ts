@@ -12,7 +12,7 @@ export interface WeatherResponse {
     relative_humidity_2m: number;
     apparent_temperature: number;
     is_day: number;
-    precipition: number;
+    precipitation: number;
     weather_code: number;
     wind_speed_10m: number;
   };
