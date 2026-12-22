@@ -56,7 +56,11 @@ export default function TaskCard({ task }: TaskCardProps) {
 
       <div className="flex items-center gap-2 text-xs text-gray-400">
         <Clock size={14} />
-        {new Date(task.createdAt).toLocaleDateString()}
+        {new Date(task.createdAt).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })}
       </div>
     </motion.div>
   );

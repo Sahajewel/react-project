@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useReducer, type ReactNode } from "react";
 import type { Task, TaskAction, TaskStatus } from "../types/task";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { TaskContext } from "../context/CreateTaskContext";
+import { TaskContext } from "./CreateTaskContext";
 
 export interface TaskContextType {
   tasks: Task[];

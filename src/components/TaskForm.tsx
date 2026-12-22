@@ -27,7 +27,7 @@ export default function TaskForm() {
       description: description.trim(),
       status,
       priority,
-      createdAt: Date.now().toString(),
+      createdAt: new Date().toISOString(),
     };
 
     addTask(newTask);

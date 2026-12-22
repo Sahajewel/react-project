@@ -4,8 +4,10 @@ import DebouncedSearch from "./projects/DebouncedSearch";
 import DigitalTimer from "./projects/DigitalTimer";
 import ExpenseTracker from "./projects/ExpenseTracker";
 import ShoppingCart from "./projects/ShoppingCart";
+import { TaskProvider } from "./context/TaskContext";
 
 import WeatherDashboard from "./projects/WeatherDashboard";
+import KanbanBoard from "./projects/KanbanBoard";
 
 function App() {
   return (
@@ -18,7 +20,9 @@ function App() {
         <ExpenseTracker />
       </ExpenseProvider>
       <WeatherDashboard />
-      {/* <TaskProvider><TaskCard /></TaskProvider> */}
+      <TaskProvider>
+        <KanbanBoard />
+      </TaskProvider>
     </div>
   );
 }

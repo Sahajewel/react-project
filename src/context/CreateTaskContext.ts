@@ -1,4 +1,4 @@
 import { createContext } from "react";
-import type { TaskContextType } from "../projects/TaskContext";
+import type { TaskContextType } from "./TaskContext";
 
 export const TaskContext = createContext<TaskContextType | null>(null);
